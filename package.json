@@ -1,0 +1,30 @@
+{
+  "name": "echopilot-interview-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Consent-first bilingual interview practice copilot for Android, iOS, and Windows",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n client,desktop -c cyan,magenta \"npm run dev -w @echopilot/client\" \"npm run dev -w @echopilot/desktop\"",
+    "dev:server": "npm run dev -w @echopilot/server",
+    "build": "npm run build -w @echopilot/client && npm run build -w @echopilot/server && npm run build -w @echopilot/desktop",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "mobile:sync": "npm run build -w @echopilot/client && npm run cap:sync -w @echopilot/client",
+    "mobile:android": "npm run cap:open:android -w @echopilot/client",
+    "mobile:ios": "npm run cap:open:ios -w @echopilot/client",
+    "package:windows": "npm run package:windows -w @echopilot/desktop"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

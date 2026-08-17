@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+.env
+.DS_Store
+*.log
+coverage/
+apps/server/data/
+apps/client/android/.gradle/
+apps/client/android/app/build/
+apps/client/ios/App/Pods/
+apps/client/ios/App/DerivedData/
